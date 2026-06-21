@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطة حفظ سورة البقرة</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --primary:#0f766e;
+      --primary2:#115e59;
+      --soft:#ecfeff;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+
+    body.dark{
+      --bg:#0b1220;
+      --card:#121a2b;
+      --text:#e5eefc;
+      --muted:#9fb0cc;
+      --border:#26344f;
+      --primary:#22c55e;
+      --primary2:#0f766e;
+      --soft:#102033;
+      --shadow:0 10px 25px rgba(0,0,0,.25);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Tahoma, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .app{
+      max-width:1350px;
+      margin:auto;
+      padding:16px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      color:#fff;
+      padding:22px;
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+
+    .hero-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .hero h1{margin:0;font-size:28px}
+    .hero p{margin:10px 0 0;line-height:1.9;color:#eafffd}
+
+    .theme-btn{
+      border:none;
+      background:rgba(255,255,255,.18);
+      color:#fff;
+      border-radius:14px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-bottom:16px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+
+    .card h2{
+      margin:0 0 12px;
+      color:var(--primary);
+    }
+
+    label{
+      display:block;
+      margin:12px 0 6px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:var(--card);
+      color:var(--text);
+      font-family:inherit;
+      font-size:14px;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    button{
+      border:none;
+      border-radius:12px;
+      padding:12px 16px;
+      font-family:inherit;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-soft{background:var(--soft);color:var(--primary)}
+
+    .section-title{
+      margin:20px 0 12px;
+      font-size:22px;
+    }
+
+    .note{
+      color:var(--muted);
+      line-height:1.9;
+      font-size:14px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:var(--card);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    th, td{
+      border:1px solid var(--border);
+      padding:12px;
+      text-align:right;
+      vertical-align:top;
+    }
+
+    th{
+      background:var(--soft);
+      color:var(--primary);
+    }
+
+    .badge{
+      display:inline-block;
+      background:var(--soft);
+      color:var(--primary);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:13px;
+      margin:4px 4px 0 0;
+    }
+
+    @media(max-width:1000px){
+      .grid{grid-template-columns:1fr}
+      .hero h1{font-size:22px}
+      table{font-size:13px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>خطة حفظ سورة البقرة</h1>
+          <p>خطة أسبوعية واضحة لحفظ الثمن الجديد، مع التثبيت والربط والمراجعة القريبة والبعيدة.</p>
+        </div>
+        <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">🌙 الوضع الداكن</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>إعداد الخطة</h2>
+
+        <label>رقم الثمن الجديد هذا الأسبوع (من 1 إلى 39)</label>
+        <input id="newThumn" type="number" min="1" max="39" placeholder="مثال: 12" />
+
+        <div class="row">
+          <button class="btn-primary" onclick="generatePlan()">إنشاء الخطة</button>
+          <button class="btn-soft" onclick="fillExample()">تجربة مثال</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ملخص الخطة</h2>
+        <div id="summary" class="note">أدخلي رقم الثمن الجديد لإنشاء الخطة.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>تفصيل المنهج</h2>
+      <div id="reviewMethod" class="note"></div>
+    </div>
+
+    <div class="section-title">الجدول الأسبوعي</div>
+    <table>
+      <thead>
+        <tr>
+          <th>اليوم</th>
+          <th>الحفظ الجديد</th>
+          <th>التفسير</th>
+          <th>التثبيت والربط</th>
+          <th>المراجعة القريبة</th>
+          <th>المراجعة البعيدة</th>
+          <th>ملاحظة</th>
+        </tr>
+      </thead>
+      <tbody id="planBody">
+        <tr>
+          <td colspan="7" class="note">لم يتم إنشاء الخطة بعد.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const MAX_THUMN = 39;
+    const days = ["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+    const notes = [
+      "ركّز على المتشابهات",
+      "صحّح الأخطاء كتابة",
+      "اقرأ في الصلاة من البعيد",
+      "تسميع كل الثمن وربطه كاملًا",
+      "اربطه بما قبله",
+      "اختبار الثمن",
+      "راحة"
+    ];
+
+    function thumn(n){
+      return "الثمن " + n;
+    }
+
+    function rangeText(start, end){
+      if(start > end) return "لا يوجد";
+      if(start === end) return thumn(start);
+      return `من ${thumn(start)} إلى ${thumn(end)}`;
+    }
+
+    function buildSequentialRanges(start, end, parts){
+      const result = [];
+      if(start > end){
+        for(let i = 0; i < parts; i++) result.push(null);
+        return result;
+      }
+
+      const total = end - start + 1;
+      const chunkSize = Math.ceil(total / parts);
+      let current = start;
+
+      for(let i = 0; i < parts; i++){
+        if(current > end){
+          result.push(null);
+        } else {
+          let chunkEnd = Math.min(current + chunkSize - 1, end);
+          result.push({start: current, end: chunkEnd});
+          current = chunkEnd + 1;
+        }
+      }
+      return result;
+    }
+
+    function generatePlan(){
+      const newThumn = parseInt(document.getElementById("newThumn").value);
+
+      if(isNaN(newThumn)){
+        alert("يرجى إدخال رقم الثمن الجديد.");
+        return;
+      }
+
+      if(newThumn < 1 || newThumn > MAX_THUMN){
+        alert("رقم الثمن الجديد يجب أن يكون بين 1 و39.");
+        return;
+      }
+
+      const lastSavedThumn = newThumn - 1;
+      const nearStart = Math.max(1, newThumn - 3);
+      const nearEnd = newThumn - 1;
+      const farStart = 1;
+      const farEnd = nearStart - 1;
+
+      const farByDay = buildSequentialRanges(farStart, farEnd, 4);
+
+      document.getElementById("summary").innerHTML = `
+        <strong>الثمن الجديد:</strong> ${thumn(newThumn)}<br>
+        <strong>آخر ثمن محفوظ تلقائيًا:</strong> ${lastSavedThumn >= 1 ? thumn(lastSavedThumn) : "لا يوجد"}<br>
+        <strong>المراجعة القريبة:</strong> ${rangeText(nearStart, nearEnd)}<br>
+        <strong>المراجعة البعيدة:</strong> ${rangeText(farStart, farEnd)}<br>
+        <strong>الخميس:</strong> اختبار<br>
+        <strong>الجمعة:</strong> راحة
+      `;
+
+      document.getElementById("reviewMethod").innerHTML = `
+        <span class="badge">الحفظ الجديد</span>
+        يوزع <strong>${thumn(newThumn)}</strong> على ثلاثة أيام: السبت، الأحد، الاثنين.<br><br>
+
+        <span class="badge">الثلاثاء</span>
+        ربط الثمن كاملًا مع تسميعه كاملًا.<br><br>
+
+        <span class="badge">الأربعاء</span>
+        ربط الثمن الجديد بما قبله، مع كتابة المتشابهات إن وجدت وتحديد المواضع الصعبة.<br><br>
+
+        <span class="badge">الخميس</span>
+        اختبار الثمن الجديد.<br><br>
+
+        <span class="badge">الجمعة</span>
+        راحة.<br><br>
+
+        <span class="badge">المراجعة القريبة</span>
+        تكون في آخر الأثمان السابقة مباشرة: <strong>${rangeText(nearStart, nearEnd)}</strong><br><br>
+
+        <span class="badge">المراجعة البعيدة</span>
+        تكون من أول المحفوظ إلى ما قبل القريب: <strong>${rangeText(farStart, farEnd)}</strong>، وتوزع بالتسلسل دون قفز.<br><br>
+
+        <span class="badge">التفسير</span>
+        يقرأ في اليوم الأول فقط: <strong>اقرأ تفسير الثمن لتسهيل الفهم والحفظ</strong>.
+      `;
+
+      const body = document.getElementById("planBody");
+      body.innerHTML = "";
+
+      for(let i = 0; i < 7; i++){
+        let newText = "";
+        let tafsirText = "";
+        let fixText = "";
+        let nearText = "";
+        let farText = "";
+
+        if(i === 0){
+          newText = `${thumn(newThumn)}: بداية حفظ الثمن`;
+          fixText = "تسميع المقدار الأول";
+        } else if(i === 1){
+          newText = `${thumn(newThumn)}: متابعة الحفظ`;
+          fixText = "تسميع المقدار الثاني مع ربطه بما قبله";
+        } else if(i === 2){
+          newText = `${thumn(newThumn)}: إكمال الحفظ`;
+          fixText = "تسميع المقدار الثالث مع وصل أجزاء الثمن";
+        } else if(i === 3){
+          newText = "لا جديد";
+          fixText = `ربط ${thumn(newThumn)} كاملًا + تسميعه كاملًا`;
+        } else if(i === 4){
+          newText = "لا جديد";
+          fixText = `ربط ${thumn(newThumn)} بما قبله + كتابة المتشابهات والمواضع الصعبة`;
+        } else if(i === 5){
+          newText = "لا جديد";
+          fixText = `اختبار ${thumn(newThumn)}`;
+        } else {
+          newText = "راحة";
+          fixText = "لا يوجد";
+        }
+
+        tafsirText = i === 0 ? "اقرأ تفسير الثمن لتسهيل الفهم والحفظ" : "—";
+
+        nearText = i === 6 ? "راحة" : rangeText(nearStart, nearEnd);
+
+        if(i <= 3){
+          farText = farByDay[i]
+            ? rangeText(farByDay[i].start, farByDay[i].end)
+            : "لا يوجد";
+        } else if(i === 4){
+          farText = "إعادة ما تمت مراجعته من البعيد";
+        } else if(i === 5){
+          farText = farEnd >= farStart ? "مراجعة خفيفة قبل الاختبار" : "لا يوجد";
+        } else {
+          farText = "راحة";
+        }
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${days[i]}</td>
+          <td>${newText}</td>
+          <td>${tafsirText}</td>
+          <td>${fixText}</td>
+          <td>${nearText}</td>
+          <td>${farText}</td>
+          <td>${notes[i]}</td>
+        `;
+        body.appendChild(row);
+      }
+
+      localStorage.setItem("baqarahPlanFinalWeek", JSON.stringify({
+        newThumn,
+        dark: document.body.classList.contains("dark")
+      }));
+    }
+
+    function fillExample(){
+      document.getElementById("newThumn").value = 12;
+      generatePlan();
+    }
+
+    function toggleTheme(){
+      document.body.classList.toggle("dark");
+      updateThemeButton();
+      const state = JSON.parse(localStorage.getItem("baqarahPlanFinalWeek") || "{}");
+      state.dark = document.body.classList.contains("dark");
+      localStorage.setItem("baqarahPlanFinalWeek", JSON.stringify(state));
+    }
+
+    function updateThemeButton(){
+      document.getElementById("themeBtn").textContent =
+        document.body.classList.contains("dark")
+          ? "☀️ الوضع الفاتح"
+          : "🌙 الوضع الداكن";
+    }
+
+    function loadState(){
+      const state = JSON.parse(localStorage.getItem("baqarahPlanFinalWeek") || "{}");
+
+      if(state.dark){
+        document.body.classList.add("dark");
+      }
+      updateThemeButton();
+
+      if(state.newThumn){
+        document.getElementById("newThumn").value = state.newThumn;
+        generatePlan();
+      }
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
